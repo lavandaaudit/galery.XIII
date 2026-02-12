@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Cosmic Gallery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="canvas-container"></div>
+
+    <div class="ui-overlay">
+        <div class="header">
+            <h1>COSMIC GALLERY</h1>
+            <p>13+13 Multiverse</p>
+        </div>
+
+        <!-- Ultra-compact unified bottom strip -->
+        <div class="bottom-strip">
+            <!-- Navigation Cross (Move) -->
+            <div class="nav-cross">
+                <button class="cross-btn up" onmousedown="moveCamera('forward')" onmouseup="stopCamera()">+</button>
+                <div class="cross-mid">
+                    <button class="cross-btn left" onmousedown="moveCamera('left')" onmouseup="stopCamera()">+</button>
+                    <div id="joystick-base">
+                        <div id="joystick-thumb"></div>
+                    </div>
+                    <button class="cross-btn right" onmousedown="moveCamera('right')"
+                        onmouseup="stopCamera()">+</button>
+                </div>
+                <button class="cross-btn down" onmousedown="moveCamera('backward')" onmouseup="stopCamera()">+</button>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Light Mixers (Icon-based) -->
+            <div class="light-strip">
+                <div class="l-item">
+                    <div class="c-picker-wrapper">
+                        <input type="color" id="color-left" value="#ff0000" onchange="updateLights()">
+                        <div class="c-icon" style="background:#ff0000"></div>
+                    </div>
+                    <input type="range" class="mini-range" id="int-left" min="0" max="1000" value="400"
+                        oninput="updateLights()">
+                </div>
+                <div class="l-item">
+                    <div class="c-picker-wrapper">
+                        <input type="color" id="color-center" value="#ffffff" onchange="updateLights()">
+                        <div class="c-icon" style="background:#ffffff"></div>
+                    </div>
+                    <input type="range" class="mini-range" id="int-center" min="0" max="1000" value="400"
+                        oninput="updateLights()">
+                </div>
+                <div class="l-item">
+                    <div class="c-picker-wrapper">
+                        <input type="color" id="color-right" value="#0000ff" onchange="updateLights()">
+                        <div class="c-icon" style="background:#0000ff"></div>
+                    </div>
+                    <input type="range" class="mini-range" id="int-right" min="0" max="1000" value="400"
+                        oninput="updateLights()">
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Content Nav -->
+            <div class="gallery-nav">
+                <button class="nav-arrow" onclick="prevContent()">❮</button>
+                <div class="g-info">
+                    <span id="current-type">JPG</span>
+                    <span id="current-index">1/13</span>
+                </div>
+                <button class="nav-arrow" onclick="nextContent()">❯</button>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Global Actions -->
+            <div class="action-strip">
+                <button class="strip-btn" onclick="randomContent()">RAND</button>
+                <button class="strip-btn" onclick="resetPosition()">GARDEN</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="loading-screen">
+        <div class="loader"></div>
+    </div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>
